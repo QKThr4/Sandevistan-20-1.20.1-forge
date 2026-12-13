@@ -1,0 +1,26 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "sandevistan:minerio_chumbo"
+    }
+  ],
+  "results": [
+    {
+      "item": "sandevistan:chumbo_bruto",
+      "count": 2
+    },
+    {
+      "item": "sandevistan:chumbo_bruto",
+      "count": 1,
+      "chance": 0.5
+    }
+  ],
+  "processingTime": 250
+}

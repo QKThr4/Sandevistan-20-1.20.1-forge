@@ -12,10 +12,11 @@
       "item": "minecraft:string"
     },
     {
-      "item": "minecraft:slime_ball"
+      "item": "sandevistan:amostra_biologica"
     }
   ],
   "result": {
+    "count": 1,
     "item": "sandevistan:musculo_sintetico"
   }
 }

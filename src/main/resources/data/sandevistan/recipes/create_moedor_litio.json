@@ -1,0 +1,26 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "sandevistan:minerio_litio"
+    }
+  ],
+  "results": [
+    {
+      "item": "sandevistan:litio",
+      "count": 2
+    },
+    {
+      "item": "sandevistan:litio",
+      "count": 1,
+      "chance": 0.5
+    }
+  ],
+  "processingTime": 250
+}

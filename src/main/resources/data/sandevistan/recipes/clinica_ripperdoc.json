@@ -17,10 +17,11 @@
       "item": "sandevistan:chip"
     },
     "B": {
-      "item": "minecraft:iron_block"
+      "item": "minecraft:crafting_table"
     }
   },
   "result": {
+    "count": 1,
     "item": "sandevistan:clinica_ripperdoc"
   }
 }

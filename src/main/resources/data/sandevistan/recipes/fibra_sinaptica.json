@@ -3,19 +3,20 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "minecraft:string"
+      "item": "sandevistan:amostra_biologica"
+    },
+    {
+      "item": "sandevistan:fios_eletronicos"
     },
     {
       "item": "minecraft:string"
     },
     {
       "item": "minecraft:slime_ball"
-    },
-    {
-      "item": "minecraft:emerald"
     }
   ],
   "result": {
+    "count": 1,
     "item": "sandevistan:fibra_sinaptica"
   }
 }

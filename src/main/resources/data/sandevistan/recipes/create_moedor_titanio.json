@@ -1,0 +1,26 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "sandevistan:minerio_titanio"
+    }
+  ],
+  "results": [
+    {
+      "item": "sandevistan:pepita_titanio",
+      "count": 7
+    },
+    {
+      "item": "sandevistan:pepita_titanio",
+      "count": 3,
+      "chance": 0.5
+    }
+  ],
+  "processingTime": 250
+}

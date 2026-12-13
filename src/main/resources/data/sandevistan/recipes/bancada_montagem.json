@@ -14,13 +14,14 @@
       "item": "sandevistan:chip"
     },
     "S": {
-      "item": "sandevistan:servo_motor"
+      "item": "sandevistan:motor_inducao"
     },
     "B": {
       "item": "minecraft:crafting_table"
     }
   },
   "result": {
+    "count": 1,
     "item": "sandevistan:bancada_montagem"
   }
 }

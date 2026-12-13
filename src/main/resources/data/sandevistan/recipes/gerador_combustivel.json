@@ -17,10 +17,11 @@
       "item": "minecraft:furnace"
     },
     "S": {
-      "item": "sandevistan:servo_motor"
+      "item": "sandevistan:motor_inducao"
     }
   },
   "result": {
+    "count": 1,
     "item": "sandevistan:gerador_combustivel"
   }
 }
