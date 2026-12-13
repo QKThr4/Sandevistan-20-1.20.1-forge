@@ -65,12 +65,12 @@ public final class Quests {
 
     private static Quest[] build() {
         return new Quest[] {
-                new Quest(2, List.of(robots(12), item(ModRegistries.LINGOTE_ACO, 16), item(ModRegistries.COMP_MELHORADO, 6),
+                new Quest(2, List.of(robots(10), item(ModRegistries.LINGOTE_ACO, 16), item(ModRegistries.COMP_MELHORADO, 6),
                         item(ModRegistries.CAPACITOR, 4)), 24, 5),
-                new Quest(3, List.of(robots(30), kill(EntityType.ELDER_GUARDIAN, 1), item(ModRegistries.COMP_ALTA, 6),
+                new Quest(3, List.of(robots(20), item(ModRegistries.COMP_ALTA, 6),
                         item(ModRegistries.NUCLEO_COMP, 2), item(ModRegistries.FLUIDO, 4)), 48, 10),
-                new Quest(4, List.of(robots(100), kill(EntityType.WARDEN, 1), kill(EntityType.WITHER, 1),
-                        item(ModRegistries.COMP_ALTA, 24), item(ModRegistries.NUCLEO_COMP, 6)), 96, 20)};
+                new Quest(4, List.of(robots(30), kill(EntityType.WITHER, 1),
+                        item(ModRegistries.COMP_ALTA, 8), item(ModRegistries.NUCLEO_COMP, 6)), 96, 20)};
     }
 
     /** Missao que libera este tier (2 a 4), ou null. */
@@ -210,7 +210,11 @@ public final class Quests {
     /** Tier de craft exigido para este item (1 se nao for implante de tier). */
     public static int needed(ItemStack st) {
         Item it = st.getItem();
-        if (it instanceof ExtItem e) return e.tier();
+        if (it instanceof ExtItem e) {
+            // peles: ferro e chumbo livres, aco e diamante pedem a licenca II, titanio e netherite a III
+            if (e.slot() == com.sandevistanmod.data.SandevistanData.EXT_SKIN) return (e.tier() + 1) / 2;
+            return e.tier();
+        }
         if (it instanceof ImplantItem im) return im.tier();
         if (it instanceof ChipItem c) return c.tier();
         if (it instanceof MedTier m) return m.tier();

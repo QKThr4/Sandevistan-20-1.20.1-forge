@@ -28,6 +28,7 @@ public class SandevistanMod {
         ModRegistries.ENTITIES.register(modBus);
         ModRegistries.ITEMS.register(modBus);
         ModRegistries.TABS.register(modBus);
+        com.sandevistanmod.registry.ModFluids.register(modBus);
         modBus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(() -> {
             Net.register();
             ModRegistries.registerPoiStates();

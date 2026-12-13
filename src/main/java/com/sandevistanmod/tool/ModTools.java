@@ -38,8 +38,14 @@ public final class ModTools {
         private final float damage;
         private final int level;
         private final int ench;
+        private final java.util.function.Supplier<Item> repair;
 
         ModTier(int uses, float speed, float damage, int level, int ench) {
+            this(uses, speed, damage, level, ench, () -> ModRegistries.LINGOTE_ACO.get());
+        }
+
+        ModTier(int uses, float speed, float damage, int level, int ench, java.util.function.Supplier<Item> repair) {
+            this.repair = repair;
             this.uses = uses;
             this.speed = speed;
             this.damage = damage;
@@ -74,15 +80,17 @@ public final class ModTools {
 
         @Override
         public Ingredient getRepairIngredient() {
-            return Ingredient.of(ModRegistries.LINGOTE_ACO.get());
+            return Ingredient.of(repair.get());
         }
     }
 
-    // aco nao quebra obsidiana (como o ferro); Ciber quebra (como o diamante)
+    // aco nao quebra obsidiana (como o ferro); Ciber tem o nivel da netherite
+    /** Titanio: nivel do diamante. */
+    public static final ModTier TITANIUM = new ModTier(1561, 8.0f, 3.0f, 3, 10, () -> ModRegistries.TITANIO.get());
     public static final ModTier STEEL = new ModTier(450, 6.5f, 2.5f, 2, 12);
     public static final ModTier STEEL_MACE = new ModTier(600, 6.5f, 2.5f, 2, 12);
-    public static final ModTier CYBER = new ModTier(1561, 8.0f, 3.0f, 3, 0);
-    public static final ModTier CYBER_MACE = new ModTier(2000, 8.0f, 3.0f, 3, 0);
+    public static final ModTier CYBER = new ModTier(2031, 9.0f, 4.0f, 4, 15);
+    public static final ModTier CYBER_MACE = new ModTier(2031, 9.0f, 4.0f, 4, 15);
 
     private static Item.Properties props() {
         return new Item.Properties();
@@ -105,6 +113,13 @@ public final class ModTools {
             return slot == EquipmentSlot.MAINHAND ? mods : super.getDefaultAttributeModifiers(slot);
         }
     }
+
+    // ---------------- Titanio ----------------
+    public static Item titaniumSword() { return new SwordItem(TITANIUM, 3, -2.4f, props()); }
+    public static Item titaniumPick() { return new PickaxeItem(TITANIUM, 1, -2.8f, props()); }
+    public static Item titaniumAxe() { return new AxeItem(TITANIUM, 6.0f, -3.1f, props()); }
+    public static Item titaniumShovel() { return new ShovelItem(TITANIUM, 1.5f, -3.0f, props()); }
+    public static Item titaniumHoe() { return new HoeItem(TITANIUM, -2, -1.0f, props()); }
 
     // ---------------- Aco ----------------
     public static Item steelSword() { return new SwordItem(STEEL, 3, -2.4f, props()); }

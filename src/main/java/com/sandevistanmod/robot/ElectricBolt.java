@@ -32,6 +32,9 @@ public class ElectricBolt extends ThrowableProjectile {
                 SoundSource.HOSTILE, 1.0f, 1.6f);
     }
 
+    /** Mesmo dano de uma flecha de esqueleto; bloqueavel por escudo e reduzido por armadura. */
+    private static final float DAMAGE = 3.0f;
+
     @Override
     protected void defineSynchedData() {}
 
@@ -58,7 +61,7 @@ public class ElectricBolt extends ThrowableProjectile {
     @Override
     protected void onHitEntity(EntityHitResult result) {
         super.onHitEntity(result);
-        if (!level().isClientSide) result.getEntity().hurt(damageSources().indirectMagic(this, getOwner()), 4.0f);
+        if (!level().isClientSide) result.getEntity().hurt(damageSources().thrown(this, getOwner()), DAMAGE);
     }
 
     @Override

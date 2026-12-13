@@ -25,6 +25,7 @@ public class SdvEmiPlugin implements EmiPlugin {
 
     @Override
     public void register(EmiRegistry registry) {
+        CreateEmi.register(registry);
         add(registry, "assembly", BenchBlock.ASSEMBLY, new ItemStack(ModRegistries.BANCADA_MONTAGEM_ITEM.get()));
         add(registry, "medicinal", BenchBlock.MEDICINAL, new ItemStack(ModRegistries.BANCADA_MEDICINAL_ITEM.get()));
         add(registry, "recycler", BenchBlock.RECYCLER, new ItemStack(ModRegistries.RECICLADOR_ITEM.get()));

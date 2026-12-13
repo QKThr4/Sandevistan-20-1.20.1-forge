@@ -23,6 +23,9 @@ public final class ModKeys {
     /** Usa a habilidade selecionada. */
     public static final KeyMapping USE = key("key.sandevistan.use", GLFW.GLFW_KEY_R);
 
+    /** Abre a caixa de remedios do Injetor Automatico. */
+    public static final KeyMapping INJECTOR = key("key.sandevistan.injector", GLFW.GLFW_KEY_I);
+
     private static KeyMapping key(String name, int code) {
         return new KeyMapping(name, KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, code, CATEGORY);
     }

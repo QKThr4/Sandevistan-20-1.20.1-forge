@@ -45,6 +45,7 @@ public final class LowMind {
     /** Roda todo tick do jogador; dt em segundos reais. */
     public static void tick(ServerPlayer p, SandevistanData d, float dt) {
         int t = d.lowTier();
+        slowness(p, d);
         // fadiga neural: ataque um pouco mais lento (4%, 8% ou 12%)
         SandevistanLogic.setMod(p, Attributes.ATTACK_SPEED, FATIGUE, -0.04 * t,
                 AttributeModifier.Operation.MULTIPLY_TOTAL, t > 0);
@@ -93,6 +94,18 @@ public final class LowMind {
         }
     }
 
+    /** Mente ATUAL baixa (a maxima tambem conta, pois limita a atual): 50% = Lentidao I, 30% = II, 20% = III, 5% = IV. */
+    private static void slowness(ServerPlayer p, SandevistanData d) {
+        float pct = d.mind / SandevistanData.MAX_MIND * 100f;
+        int amp = pct <= 5f ? 3 : pct <= 20f ? 2 : pct <= 30f ? 1 : pct <= 50f ? 0 : -1;
+        if (amp < 0 || !p.isAlive() || p.isSpectator() || p.isCreative()) return;
+        net.minecraft.world.effect.MobEffectInstance cur = p.getEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN);
+        if (cur == null || cur.getAmplifier() < amp || (cur.getAmplifier() == amp && cur.getDuration() < 20)) {
+            p.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                    net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 60, amp, true, false, true));
+        }
+    }
+
     private static void swap(ServerPlayer p, SandevistanData d) {
         if (p.containerMenu != p.inventoryMenu) return;
         int a = p.getRandom().nextInt(9);
@@ -130,12 +143,7 @@ public final class LowMind {
         boolean harmless = p.isCreative();
         for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(aggro))) {
             double dist = m.distanceTo(p);
-            if (m instanceof Villager v) {
-                if (v.getVillagerData().getProfession() == ModRegistries.RIPPERDOC.get()) continue;
-                if (dist < flee && p.getRandom().nextFloat() < 0.4f) away(m, p);
-            } else if (m instanceof Animal) {
-                if (dist < flee && p.getRandom().nextFloat() < 0.4f) away(m, p);
-            } else if (m instanceof Monster && !harmless && m.getTarget() == null && dist <= aggro
+            if (m instanceof Monster && !harmless && m.getTarget() == null && dist <= aggro
                     && p.getRandom().nextFloat() < 0.25f) {
                 m.setTarget(p);
             }

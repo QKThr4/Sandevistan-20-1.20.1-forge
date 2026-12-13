@@ -31,6 +31,10 @@ public final class MeshModel {
         return CACHE.computeIfAbsent(name, MeshModel::load);
     }
 
+    public boolean isLoaded() {
+        return !parts.isEmpty();
+    }
+
     public static void clearCache() {
         CACHE.clear();
     }

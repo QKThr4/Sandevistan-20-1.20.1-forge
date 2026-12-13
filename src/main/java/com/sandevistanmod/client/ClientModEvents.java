@@ -23,6 +23,7 @@ public final class ClientModEvents {
         e.register(ModKeys.XRAY);
         e.register(ModKeys.SELECT);
         e.register(ModKeys.USE);
+        e.register(ModKeys.INJECTOR);
     }
 
     @SubscribeEvent
@@ -40,6 +41,7 @@ public final class ClientModEvents {
     public static void clientSetup(net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent e) {
         e.enqueueWork(() -> {
             net.minecraft.client.gui.screens.MenuScreens.register(com.sandevistanmod.registry.ModRegistries.BENCH_MENU.get(), com.sandevistanmod.bench.BenchScreen::new);
+            net.minecraft.client.gui.screens.MenuScreens.register(com.sandevistanmod.registry.ModRegistries.INJECTOR_MENU.get(), InjectorScreen::new);
             net.minecraft.client.gui.screens.MenuScreens.register(com.sandevistanmod.registry.ModRegistries.ENERGY_MENU.get(), com.sandevistanmod.energy.EnergyScreen::new);
             net.minecraft.client.gui.screens.MenuScreens.register(com.sandevistanmod.registry.ModRegistries.UPGRADE_MENU.get(), UpgradeScreen::new);
         });

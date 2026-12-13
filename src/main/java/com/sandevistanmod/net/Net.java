@@ -61,6 +61,12 @@ public final class Net {
                 }));
         CHANNEL.registerMessage(id++, ActionPayload.class, ActionPayload::encode, ActionPayload::decode,
                 (m, ctx) -> toServer(ctx, sp -> SandevistanLogic.handleAction(sp, m.action())));
+        CHANNEL.registerMessage(id++, ShopStockPayload.class, ShopStockPayload::encode, ShopStockPayload::decode,
+                (m, ctx) -> toClient(ctx, () -> ClientNet.shopStock(m)));
+        CHANNEL.registerMessage(id++, ShopBuyPayload.class, ShopBuyPayload::encode, ShopBuyPayload::decode,
+                (m, ctx) -> toServer(ctx, sp -> com.sandevistanmod.logic.ImplantCatalog.buy(sp, m.slot())));
+        CHANNEL.registerMessage(id++, LiveAimPayload.class, LiveAimPayload::encode, LiveAimPayload::decode,
+                (m, ctx) -> toServer(ctx, sp -> com.sandevistanmod.logic.LiveAim.put(sp, m.yaw(), m.pitch(), m.x(), m.y(), m.z())));
     }
 
     public static void sync(ServerPlayer sp) {
