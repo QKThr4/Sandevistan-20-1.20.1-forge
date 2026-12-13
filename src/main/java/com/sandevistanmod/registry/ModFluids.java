@@ -33,7 +33,7 @@ public final class ModFluids {
     private ModFluids() {}
 
     public static final int BOTTLE = 250;
-    public static final int COLOR = 0xFF0A3CFF;
+    public static final int COLOR = 0xFF00E5FF;
 
     public static final DeferredRegister<FluidType> TYPES = DeferredRegister.create(ForgeRegistries.Keys.FLUID_TYPES, SandevistanMod.MODID);
     public static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(ForgeRegistries.FLUIDS, SandevistanMod.MODID);

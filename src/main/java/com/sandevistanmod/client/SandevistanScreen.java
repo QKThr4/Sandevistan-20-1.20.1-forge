@@ -349,7 +349,9 @@ public class SandevistanScreen extends Screen {
                 cx, y + 53, has ? 0x66DDFF : 0x888888);
         if (d.batCap() > 0) gg.drawCenteredString(this.font, Tx.t("energy.split", d.batEnergy, d.batOnlyCap(), d.reactorEnergy, d.reactorCap()), cx, y + 64, 0x5599AA);
         gg.drawWordWrap(this.font, Tx.t("energy.hint"), cx - 150, y + 78, 300, 0x888888);
-        gg.drawCenteredString(this.font, Tx.t("ext.keys"), cx, y + 124, 0x777777);
+        // a dica de teclas fica logo abaixo do texto (que pode ter varias linhas), sem sobrepor
+        int hintLines = this.font.split(Tx.t("energy.hint"), 300).size();
+        gg.drawCenteredString(this.font, Tx.t("ext.keys"), cx, y + 78 + hintLines * 9 + 6, 0x777777);
     }
 
     /** Aba de efeitos: o que cada implante instalado esta causando no corpo do jogador. */

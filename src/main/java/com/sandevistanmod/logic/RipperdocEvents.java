@@ -46,6 +46,8 @@ public final class RipperdocEvents {
     private static final int ENTRANCE_X = 5;
     private static final int ENTRANCE_Y = 1;
 
+    private static final boolean INJECT_POOL = false;
+
     private static final String[] VILLAGE_TYPES = {"plains", "desert", "savanna", "snowy", "taiga"};
 
     // ---------- conversa com o doutor ----------
@@ -156,7 +158,9 @@ public final class RipperdocEvents {
                 ResourceLocation id = new ResourceLocation("minecraft", "village/" + type + "/houses");
                 StructureTemplatePool pool = pools.getOptional(id).orElse(null);
                 if (pool == null) continue;
-                addToPool(pool, CLINIC_STRUCTURE.toString(), 3);
+                // 1.20.1: a peca de vila gerada em partes pelos chunks saia cortada/enterrada; a clinica agora e
+                // construida inteira pelo ClinicForce (depois que os chunks da vila estao carregados).
+                if (INJECT_POOL) addToPool(pool, CLINIC_STRUCTURE.toString(), 3);
             }
         } catch (Exception ex) {
             SandevistanMod.LOGGER_WARN("Could not add the Ripperdoc clinic to the villages: " + ex);
