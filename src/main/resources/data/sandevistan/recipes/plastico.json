@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "sandevistan:polimero"
+    },
+    {
+      "item": "sandevistan:polimero"
+    },
+    {
+      "item": "sandevistan:polimero"
+    },
+    {
+      "item": "sandevistan:polimero"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "item": "sandevistan:plastico"
+  }
+}

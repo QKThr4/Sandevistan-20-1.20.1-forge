@@ -14,13 +14,14 @@
       "item": "sandevistan:ventoinha"
     },
     "S": {
-      "item": "sandevistan:servo_motor"
+      "item": "sandevistan:motor_inducao"
     },
     "H": {
       "item": "minecraft:hopper"
     }
   },
   "result": {
+    "count": 1,
     "item": "sandevistan:reciclador_sucata"
   }
 }
