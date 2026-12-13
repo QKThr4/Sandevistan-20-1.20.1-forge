@@ -123,8 +123,8 @@ public final class FlightSounds {
         for (int k = -1; k <= 1; k += 2) {
             if ((k < 0 ? bootR : bootL)) {
                 // segue o pe: a perna balanca com a animacao de andar (pivo a 0,75 do chao)
-                // (1.20.1: sem WalkAnimationState; animationPosition/animationSpeed do LivingEntity)
-                double th = Math.cos(pl.animationPosition * 0.6662 + (k < 0 ? 0.0 : Math.PI)) * 1.4 * pl.animationSpeed;
+                // (1.20.1: walkAnimation.position()/speed() do LivingEntity)
+                double th = Math.cos(pl.walkAnimation.position() * 0.6662 + (k < 0 ? 0.0 : Math.PI)) * 1.4 * pl.walkAnimation.speed();
                 double fwd = -0.75 * Math.sin(th);
                 double x = pl.getX() + rx * 0.12 * k + fx * fwd;
                 double z = pl.getZ() + rz * 0.12 * k + fz * fwd;

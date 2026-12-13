@@ -182,7 +182,7 @@ public final class RobotRaid {
         }
         current = new Raid(level, p.blockPosition(), p.getUUID());
         level.getServer().getPlayerList().broadcastSystemMessage(Tx.t(ChatFormatting.RED, "raid.start", p.getDisplayName()), false);
-        level.playSound(null, p.blockPosition(), SoundEvents.RAID_HORN, SoundSource.HOSTILE, 4.0f, 0.8f);
+        level.playSound(null, p.blockPosition(), SoundEvents.RAID_HORN.value(), SoundSource.HOSTILE, 4.0f, 0.8f);
         nextWave(current);
         return true;
     }

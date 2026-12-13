@@ -148,7 +148,7 @@ public final class BenchRecipes {
                     i(Items.PHANTOM_MEMBRANE, 1), i(Items.SUGAR, 3), i(Items.ALLIUM, 1)));
             out.add(r(ModRegistries.ESTABILIZADOR_2.get(), 1, i(ModRegistries.ESTABILIZADOR, 1), i(Items.HONEY_BOTTLE, 1),
                     i(Items.CORNFLOWER, 2)));
-            out.add(r(ModRegistries.ESTABILIZADOR_3.get(), 1, i(ModRegistries.ESTABILIZADOR_2, 1), i(Items.BREEZE_ROD, 1),
+            out.add(r(ModRegistries.ESTABILIZADOR_3.get(), 1, i(ModRegistries.ESTABILIZADOR_2, 1), i(Items.BLAZE_ROD, 1),
                     i(Items.SUGAR, 2), i(Items.CORNFLOWER, 1)));
         } else if (kind == BenchBlock.RECYCLER) {
             // metalurgia: carbono do carvao + ferro = aco (sucata: clique direito no Reciclador com ela na mao)
