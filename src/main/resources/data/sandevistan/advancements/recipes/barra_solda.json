@@ -7,31 +7,7 @@
         "items": [
           {
             "items": [
-              "minecraft:copper_ingot"
-            ]
-          }
-        ]
-      }
-    },
-    "has_1": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "minecraft:iron_nugget"
-            ]
-          }
-        ]
-      }
-    },
-    "has_2": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "minecraft:redstone"
+              "sandevistan:chumbo"
             ]
           }
         ]
@@ -47,8 +23,6 @@
   "requirements": [
     [
       "has_0",
-      "has_1",
-      "has_2",
       "has_the_recipe"
     ]
   ],
