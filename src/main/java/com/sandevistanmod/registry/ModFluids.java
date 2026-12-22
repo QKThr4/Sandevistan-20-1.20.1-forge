@@ -34,42 +34,72 @@ public final class ModFluids {
 
     public static final int BOTTLE = 250;
     public static final int COLOR = 0xFF00E5FF;
+    /** Imunossupressor: verde. Estabilizador Neural (Mente Boa): roxo. */
+    public static final int COLOR_IMUNO = 0xFF22DD44;
+    public static final int COLOR_STAB = 0xFFAA33FF;
 
     public static final DeferredRegister<FluidType> TYPES = DeferredRegister.create(ForgeRegistries.Keys.FLUID_TYPES, SandevistanMod.MODID);
     public static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(ForgeRegistries.FLUIDS, SandevistanMod.MODID);
 
-    public static final RegistryObject<FluidType> TYPE = TYPES.register("refrigerante", () -> new FluidType(
-            FluidType.Properties.create().density(1000).viscosity(1000).temperature(270)
-                    .canSwim(false).canDrown(false).supportsBoating(false)) {
-        // Na 1.20.1 o visual do fluido vem do proprio FluidType (initializeClient), nao de um evento.
-        @Override
-        public void initializeClient(Consumer<IClientFluidTypeExtensions> consumer) {
-            consumer.accept(new IClientFluidTypeExtensions() {
-                @Override
-                public ResourceLocation getStillTexture() {
-                    return new ResourceLocation("minecraft", "block/water_still");
-                }
+    /** Um fluido do mod (tipo + fonte + fluindo) e a cor dele. */
+    public static final class Fl {
+        public final int color;
+        public RegistryObject<FluidType> type;
+        public RegistryObject<ForgeFlowingFluid> source;
+        public RegistryObject<ForgeFlowingFluid> flowing;
 
-                @Override
-                public ResourceLocation getFlowingTexture() {
-                    return new ResourceLocation("minecraft", "block/water_flow");
-                }
-
-                @Override
-                public int getTintColor() {
-                    return COLOR;
-                }
-            });
+        Fl(int color) {
+            this.color = color;
         }
-    });
-    public static final RegistryObject<ForgeFlowingFluid> SOURCE = FLUIDS.register("refrigerante",
-            () -> new ForgeFlowingFluid.Source(props()));
-    public static final RegistryObject<ForgeFlowingFluid> FLOWING = FLUIDS.register("refrigerante_flowing",
-            () -> new ForgeFlowingFluid.Flowing(props()));
 
-    private static ForgeFlowingFluid.Properties props() {
-        return new ForgeFlowingFluid.Properties(TYPE, SOURCE, FLOWING);
+        ForgeFlowingFluid.Properties props() {
+            return new ForgeFlowingFluid.Properties(type, source, flowing);
+        }
     }
+
+    private static Fl make(String name, int color) {
+        Fl f = new Fl(color);
+        f.type = TYPES.register(name, () -> new FluidType(
+                FluidType.Properties.create().density(1000).viscosity(1000).temperature(270)
+                        .canSwim(false).canDrown(false).supportsBoating(false)) {
+            // Na 1.20.1 o visual do fluido vem do proprio FluidType (initializeClient), nao de um evento.
+            @Override
+            public void initializeClient(Consumer<IClientFluidTypeExtensions> consumer) {
+                consumer.accept(new IClientFluidTypeExtensions() {
+                    @Override
+                    public ResourceLocation getStillTexture() {
+                        return new ResourceLocation("minecraft", "block/water_still");
+                    }
+
+                    @Override
+                    public ResourceLocation getFlowingTexture() {
+                        return new ResourceLocation("minecraft", "block/water_flow");
+                    }
+
+                    @Override
+                    public int getTintColor() {
+                        return color;
+                    }
+                });
+            }
+        });
+        f.source = FLUIDS.register(name, () -> new ForgeFlowingFluid.Source(f.props()));
+        f.flowing = FLUIDS.register(name + "_flowing", () -> new ForgeFlowingFluid.Flowing(f.props()));
+        return f;
+    }
+
+    public static final Fl REFRIG = make("refrigerante", COLOR);
+    public static final Fl IMUNO_1 = make("imunossupressor", COLOR_IMUNO);
+    public static final Fl IMUNO_2 = make("imunossupressor_2", COLOR_IMUNO);
+    public static final Fl IMUNO_3 = make("imunossupressor_3", COLOR_IMUNO);
+    public static final Fl STAB_1 = make("estabilizador_neural", COLOR_STAB);
+    public static final Fl STAB_2 = make("estabilizador_neural_2", COLOR_STAB);
+    public static final Fl STAB_3 = make("estabilizador_neural_3", COLOR_STAB);
+
+    // atalhos do refrigerante
+    public static final RegistryObject<FluidType> TYPE = REFRIG.type;
+    public static final RegistryObject<ForgeFlowingFluid> SOURCE = REFRIG.source;
+    public static final RegistryObject<ForgeFlowingFluid> FLOWING = REFRIG.flowing;
 
     public static void register(IEventBus bus) {
         TYPES.register(bus);
@@ -86,7 +116,7 @@ public final class ModFluids {
         @Override
         public ICapabilityProvider initCapabilities(ItemStack stack, CompoundTag nbt) {
             return new ICapabilityProvider() {
-                private final Bottle handler = new Bottle(stack);
+                private final Bottle handler = new Bottle(stack, REFRIG, Items.GLASS_BOTTLE);
                 private final LazyOptional<IFluidHandlerItem> opt = LazyOptional.of(() -> handler);
 
                 @NotNull
@@ -100,13 +130,17 @@ public final class ModFluids {
 
     private static final class Bottle implements IFluidHandlerItem {
         private ItemStack container;
+        private final Fl fl;
+        private final Item empty;
 
-        Bottle(ItemStack container) {
+        Bottle(ItemStack container, Fl fl, Item empty) {
             this.container = container;
+            this.fl = fl;
+            this.empty = empty;
         }
 
         private boolean full() {
-            return container.is(ModRegistries.FLUIDO.get());
+            return container.getCount() == 1;
         }
 
         @NotNull
@@ -123,7 +157,7 @@ public final class ModFluids {
         @NotNull
         @Override
         public FluidStack getFluidInTank(int tank) {
-            return full() ? new FluidStack(SOURCE.get(), BOTTLE) : FluidStack.EMPTY;
+            return full() ? new FluidStack(fl.source.get(), BOTTLE) : FluidStack.EMPTY;
         }
 
         @Override
@@ -144,7 +178,7 @@ public final class ModFluids {
         @NotNull
         @Override
         public FluidStack drain(FluidStack resource, IFluidHandler.FluidAction action) {
-            if (!full() || resource.isEmpty() || resource.getFluid() != SOURCE.get() || resource.getAmount() < BOTTLE) return FluidStack.EMPTY;
+            if (!full() || resource.isEmpty() || resource.getFluid() != fl.source.get() || resource.getAmount() < BOTTLE) return FluidStack.EMPTY;
             return drain(BOTTLE, action);
         }
 
@@ -152,8 +186,31 @@ public final class ModFluids {
         @Override
         public FluidStack drain(int maxDrain, IFluidHandler.FluidAction action) {
             if (!full() || maxDrain < BOTTLE) return FluidStack.EMPTY;
-            if (action.execute()) container = new ItemStack(Items.GLASS_BOTTLE);
-            return new FluidStack(SOURCE.get(), BOTTLE);
+            if (action.execute()) container = new ItemStack(empty);
+            return new FluidStack(fl.source.get(), BOTTLE);
+        }
+    }
+
+    /** Seringas cheias (imunossupressor/estabilizador) tambem esvaziam em fluido: capacidade ligada por evento. */
+    @net.minecraftforge.fml.common.Mod.EventBusSubscriber(modid = SandevistanMod.MODID)
+    public static final class Attach {
+        @net.minecraftforge.eventbus.api.SubscribeEvent
+        public static void onAttach(net.minecraftforge.event.AttachCapabilitiesEvent<ItemStack> ev) {
+            ItemStack st = ev.getObject();
+            Item it = st.getItem();
+            Fl fl = it == ModRegistries.IMUNOSSUPRESSOR.get() ? IMUNO_1 : it == ModRegistries.IMUNOSSUPRESSOR_2.get() ? IMUNO_2
+                    : it == ModRegistries.IMUNOSSUPRESSOR_3.get() ? IMUNO_3 : it == ModRegistries.ESTABILIZADOR.get() ? STAB_1
+                    : it == ModRegistries.ESTABILIZADOR_2.get() ? STAB_2 : it == ModRegistries.ESTABILIZADOR_3.get() ? STAB_3 : null;
+            if (fl == null) return;
+            final Bottle handler = new Bottle(st, fl, ModRegistries.SERINGA.get());
+            final LazyOptional<IFluidHandlerItem> opt = LazyOptional.of(() -> handler);
+            ev.addCapability(new ResourceLocation(SandevistanMod.MODID, "seringa_fluid"), new ICapabilityProvider() {
+                @NotNull
+                @Override
+                public <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, Direction side) {
+                    return ForgeCapabilities.FLUID_HANDLER_ITEM.orEmpty(cap, opt);
+                }
+            });
         }
     }
 }
