@@ -21,6 +21,13 @@ public final class ItemMeshRenderer extends BlockEntityWithoutLevelRenderer {
     @Override
     public void renderByItem(ItemStack stack, ItemDisplayContext ctx, PoseStack ps, MultiBufferSource buffer, int light, int overlay) {
         String path = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
+        if (path.startsWith("sandevistan")) {
+            // Sandevistan: malha gerada do .bbmodel original (cubos com a rotacao exata), ja em espaco [0,1] do item
+            String m = path.contains("dynalar") ? "dynalar" : path.contains("falcon") ? "falcon" : path.contains("qiant") ? "qiant"
+                    : path.contains("zetatech") ? "zetatech" : "sandevistan";
+            MeshModel.get("sandevistan_item_" + m).render(ps, buffer, net.minecraft.client.renderer.LightTexture.FULL_BRIGHT);
+            return;
+        }
         boolean jet = path.startsWith("jetpack");
         ps.pushPose();
         // o item chega com a origem no canto do cubo [0,1]: centraliza, e vira o modelo (no corpo o eixo y aponta para baixo)

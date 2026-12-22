@@ -17,6 +17,11 @@ import net.minecraft.world.level.Level;
 
 /** Os implantes Sandevistan (Apogee, Falcon, Dynalar, Zetatech, QianT): so se instalam com o Ripperdoc. */
 public class SandevistanItem extends Item {
+    @Override
+    public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+        consumer.accept(com.sandevistanmod.client.ItemMeshRenderer.extension());
+    }
+
     private final int variant;
     private final int tier;
 

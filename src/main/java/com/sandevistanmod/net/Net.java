@@ -67,6 +67,14 @@ public final class Net {
                 (m, ctx) -> toServer(ctx, sp -> com.sandevistanmod.logic.ImplantCatalog.buy(sp, m.slot())));
         CHANNEL.registerMessage(id++, LiveAimPayload.class, LiveAimPayload::encode, LiveAimPayload::decode,
                 (m, ctx) -> toServer(ctx, sp -> com.sandevistanmod.logic.LiveAim.put(sp, m.yaw(), m.pitch(), m.x(), m.y(), m.z())));
+        CHANNEL.registerMessage(id++, RecyclePayload.class, RecyclePayload::encode, RecyclePayload::decode,
+                (m, ctx) -> toServer(ctx, sp -> {
+                    if (sp.containerMenu instanceof com.sandevistanmod.bench.BenchMenu bm) {
+                        bm.recycle(sp, m.slot(), m.all());
+                    }
+                }));
+        CHANNEL.registerMessage(id++, InductionPayload.class, InductionPayload::encode, InductionPayload::decode,
+                (m, ctx) -> toServer(ctx, sp -> com.sandevistanmod.logic.ExtLogic.setInduction(sp, m.pos(), m.on())));
     }
 
     public static void sync(ServerPlayer sp) {
