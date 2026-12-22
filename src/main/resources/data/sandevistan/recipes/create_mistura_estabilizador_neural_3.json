@@ -1,0 +1,33 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "minecraft:breeze_rod"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:cornflower"
+    },
+    {
+      "fluid": "sandevistan:estabilizador_neural_2",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "sandevistan:estabilizador_neural_3",
+      "amount": 250
+    }
+  ]
+}

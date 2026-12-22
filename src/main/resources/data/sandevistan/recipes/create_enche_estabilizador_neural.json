@@ -1,0 +1,23 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "sandevistan:seringa"
+    },
+    {
+      "fluid": "sandevistan:estabilizador_neural",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "sandevistan:estabilizador_neural"
+    }
+  ]
+}

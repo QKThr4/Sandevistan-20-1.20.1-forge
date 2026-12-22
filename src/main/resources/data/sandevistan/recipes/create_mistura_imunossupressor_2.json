@@ -1,0 +1,36 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "minecraft:honey_bottle"
+    },
+    {
+      "item": "minecraft:honey_bottle"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:fermented_spider_eye"
+    },
+    {
+      "fluid": "sandevistan:imunossupressor",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "sandevistan:imunossupressor_2",
+      "amount": 250
+    }
+  ]
+}

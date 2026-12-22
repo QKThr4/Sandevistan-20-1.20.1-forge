@@ -1,0 +1,36 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "minecraft:phantom_membrane"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:allium"
+    },
+    {
+      "fluid": "sandevistan:imunossupressor_2",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "sandevistan:imunossupressor_3",
+      "amount": 250
+    }
+  ]
+}
