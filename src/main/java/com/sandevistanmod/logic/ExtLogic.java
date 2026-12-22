@@ -417,7 +417,7 @@ public final class ExtLogic {
         if (tier == 0) {
             d.tendon = -1f;
             SandevistanLogic.setMod(p, net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, TENDON_SPEED, 0.0,
-                    net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, false);
+                    net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.MULTIPLY_TOTAL, false);
             return;
         }
         float t = SandevistanData.TENDON_TIME[tier - 1];
@@ -430,7 +430,7 @@ public final class ExtLogic {
             d.tendon = Math.min(t, d.tendon + dt);
         }
         SandevistanLogic.setMod(p, net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, TENDON_SPEED, bonus,
-                net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, bonus > 0.0);
+                net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.MULTIPLY_TOTAL, bonus > 0.0);
     }
 
     private static void inductionTick(ServerPlayer p, SandevistanData d) {

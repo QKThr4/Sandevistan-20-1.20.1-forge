@@ -387,7 +387,7 @@ public class SandevistanScreen extends Screen {
             return;
         }
         if (tab == 4) {
-            drawHacks(gg, cx, y0, mouseX, mouseY);
+            drawHacks(gg, cx, y0, lastMouseX, lastMouseY);
             return;
         }
         SandevistanData d = ClientData.DATA;

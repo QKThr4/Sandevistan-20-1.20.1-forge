@@ -1190,7 +1190,7 @@ public final class SandevistanLogic {
             d.bleedT = Math.max(0f, d.bleedT - dt);
             // nariz: um pouco a frente do olho, na direcao do olhar (3D, entao olhar para baixo tambem funciona) e abaixo dele
             net.minecraft.world.phys.Vec3 look = p.getLookAngle();
-            net.minecraft.world.phys.Vec3 up = p.calculateViewVector(p.getXRot() - 90f, p.getYRot());
+            net.minecraft.world.phys.Vec3 up = net.minecraft.world.phys.Vec3.directionFromRotation(p.getXRot() - 90f, p.getYRot());
             net.minecraft.world.phys.Vec3 nose = p.getEyePosition().add(look.scale(0.27)).subtract(up.scale(0.11));
             var blood = new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.65f, 0.02f, 0.02f), 0.9f);
             net.minecraft.util.RandomSource r = p.getRandom();
