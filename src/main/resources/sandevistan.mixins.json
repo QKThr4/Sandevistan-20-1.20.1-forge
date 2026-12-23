@@ -8,6 +8,7 @@
   "mixins": [
     "BlockStateBaseMixin",
     "RedstoneTorchBlockMixin",
+    "RedStoneWireBlockMixin",
     "DiodeBlockMixin"
   ]
 }
