@@ -223,7 +223,32 @@ public final class Quickhack {
                 zap(sl, t);
             }
             case 7 -> { // Interacao: age sobre o bloco mirado (redstone, TNT, portas, Carregador)
-                var hit = p.pick(RANGE, 1f, false);
+                // Carrinho de TNT na mira (antes do bloco): acende o pavio
+                net.minecraft.world.phys.Vec3 eye = p.getEyePosition();
+                net.minecraft.world.phys.Vec3 look = p.getLookAngle();
+                net.minecraft.world.phys.Vec3 end = eye.add(look.scale(RANGE));
+                var blockHit = p.pick(RANGE, 1f, false);
+                double blockDist = blockHit.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK ? eye.distanceToSqr(blockHit.getLocation()) : Double.MAX_VALUE;
+                net.minecraft.world.entity.vehicle.MinecartTNT cart = null;
+                double cartDist = Double.MAX_VALUE;
+                for (var m : sl.getEntitiesOfClass(net.minecraft.world.entity.vehicle.MinecartTNT.class,
+                        p.getBoundingBox().expandTowards(look.scale(RANGE)).inflate(1.0))) {
+                    var o = m.getBoundingBox().inflate(0.3).clip(eye, end);
+                    if (o.isPresent()) {
+                        double dd = eye.distanceToSqr(o.get());
+                        if (dd < cartDist) { cartDist = dd; cart = m; }
+                    }
+                }
+                if (cart != null && cartDist < blockDist) {
+                    if (!cart.isPrimed()) cart.primeFuse();
+                    sl.sendParticles(ParticleTypes.ELECTRIC_SPARK, cart.getX(), cart.getY() + 0.5, cart.getZ(), 18, 0.3, 0.3, 0.3, 0.15);
+                    d.ram -= COST[hack];
+                    d.hackCd[hack] = CD[hack];
+                    sl.playSound(null, p.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.7f, 1.8f);
+                    SandevistanLogic.bar(p, Tx.t(ChatFormatting.AQUA, "quickhack.cast", Component.translatable("item.sandevistan.quickhack_" + KEYS[hack])));
+                    return;
+                }
+                var hit = blockHit;
                 if (!(hit instanceof net.minecraft.world.phys.BlockHitResult bh) || hit.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK
                         || !interact(p, sl, bh.getBlockPos(), k)) {
                     SandevistanLogic.bar(p, Tx.t(ChatFormatting.YELLOW, "quickhack.nointeract"));

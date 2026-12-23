@@ -32,10 +32,19 @@ public final class HackSignal {
         return v == null ? -1 : v;
     }
 
-    /** Avisa o bloco e os vizinhos para recalcularem a redstone. */
+    /**
+     * Avisa so os VIZINHOS (e os vizinhos dos vizinhos, para a forca passar por blocos solidos), sem avisar o proprio bloco:
+     * assim tochas/fios/repetidores nao se recalculam sozinhos e nao desfazem o estado forcado (1.20.1, sem mixin).
+     */
     public static void notify(Level level, BlockPos pos) {
         var block = level.getBlockState(pos).getBlock();
-        level.updateNeighborsAt(pos, block);
-        for (Direction d : Direction.values()) level.updateNeighborsAt(pos.relative(d), block);
+        for (Direction d : Direction.values()) {
+            BlockPos n = pos.relative(d);
+            level.neighborChanged(n, block, pos);
+            for (Direction d2 : Direction.values()) {
+                BlockPos m = n.relative(d2);
+                if (!m.equals(pos)) level.neighborChanged(m, block, n);
+            }
+        }
     }
 }
