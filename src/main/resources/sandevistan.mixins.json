@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.sandevistanmod.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "sandevistan.refmap.json",
+  "injectors": { "defaultRequire": 0 },
+  "mixins": [
+    "BlockStateBaseMixin",
+    "RedstoneTorchBlockMixin",
+    "DiodeBlockMixin"
+  ]
+}
